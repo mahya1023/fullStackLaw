@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@font-face {
+    font-family: 'shabnam'; 
+  src: url('./fonts/Shabnam.woff') format('woff'); 
+  font-weight: normal;
+  font-style: normal;
+  
+}
+  body { font-family: 'shabnam', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.75)), 
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .gold { color: #fbbf24; }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+         input {
+  border: 2px solid #ccc;
+  transition: all 0.3s; /* برای اینکه تغییر رنگ نرم باشد */
+}
+
+
+.is-error {
+  border-color: #ef4444 !important; 
+  background-color: #fef2f2 !important; 
+  color: #b91c1c; 
+}
+
+
+.is-success {
+  border-color: #22c55e !important;
+  background-color: #f0fdf4 !important; 
+  color: #15803d;
+}  
