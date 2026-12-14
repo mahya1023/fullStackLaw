@@ -156,39 +156,18 @@ function resetOtpInput ( ) {
     status.value = "" ;
 }
  async function sendOtp() {
-const phoneValue = (phoneNumber.value || '').trim(); 
+ const phoneValue = (phoneNumber.value || '').trim(); 
   const regex = /^09\d{9}$/;
- 
 // شماره موبایل 
   // ۱. بررسی خالی بودن
   if (!phoneValue  ) {
     errorMessage.value = 'لطفاً شماره تلفن خود را وارد کنید.';
     isValid.value = false;
-     status.value = 'error' 
+     status.value = 'error'; 
      toast.warning( errorMessage.value);
     return; 
   }
-try{
-    isLoading.value = true;
-    status.value = ''   
-
-    const response = await fetch("" , {
-        method :"POST" , 
-        headers: {
-            "Content-Type" : 'application/json'
-        } , 
-        body : JSON.stringify({
-            phone: phoneValue         
-        })
-    })  
-    if (!response.ok) throw new Error ('Request failed')
-    if(response.data.success) {
-        toast.success ("کد تایید ارسال شد ")  ; 
-        currentStep.value = 'otp' 
-        resetOtpInput(); 
-
-    }
-  // ۲. بررسی صحت فرمت شماره (رگکس)
+ // ۲. بررسی صحت فرمت شماره (رگکس)
   if (!regex.test(phoneValue)) {
     isValid.value = false;
     if (phoneValue.length !== 11) {
@@ -206,9 +185,29 @@ try{
            toast.error(errorMessage.value );
     }
     return; 
-  }
+  } 
+try{
+    isLoading.value = true;
+    status.value = ''   
+
+    const response = await fetch("/api/auth/register" , {
+        method :"POST" , 
+        headers: {
+            "Content-Type" : 'application/json'
+        } , 
+        body : JSON.stringify({
+            phone: phoneValue         
+        })
+    })  
+    if (!response.ok) throw new Error ('Request failed')
+    if(response.data.success) {
+        toast.success ("کد تایید ارسال شد ")  ; 
+        currentStep.value = 'otp' 
+        resetOtpInput(); 
+    }
+  
 }catch(err){  
-    toast.error(error.response?.data?.message || ' خطا در ارسال ')
+    toast.error(err.response?.data?.message || ' خطا در ارسال ')
 
 }finally {
     isLoading.value = false;

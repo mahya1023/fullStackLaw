@@ -1,4 +1,4 @@
-import pool from '../database/connection' 
+import pool from '../database/connection.js' 
 import jwt from 'jsonwebtoken'
 
 
@@ -35,4 +35,51 @@ export async function sendOtp(req , res) {
     )
     
     
+} 
+
+export async function verifyOtp() { 
+
+    console.log(" this is a verifyOtp function");
+    
+}  
+export async function sigh(req , res) { 
+    const {phone} = req.body ;
+    const exitInDatabase = await  
+
+
+    
 }
+import User from '../models/User.js';
+
+const registerController = async (req, res) => {
+    try {
+        const { phone } = req.body;
+
+        // Check phone uniqueness
+        const existingUser = await User.findOne({ phone });
+
+        if (existingUser) {
+            return res.status(409).json({
+                success: false,
+                message: 'Phone number already exists'
+            });
+        }
+
+        // Create user
+        const user = await User.create({ phone });
+
+        return res.status(201).json({
+            success: true,
+            message: 'Registration successful',
+            user
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: 'Server error'
+        });
+    }
+};
+
+export default registerController;
