@@ -157,10 +157,11 @@ function resetOtpInput ( ) {
 }
  async function sendOtp() {
  const phoneValue = (phoneNumber.value || '').trim(); 
-  const regex = /^09\d{9}$/;
-// شماره موبایل 
-  // ۱. بررسی خالی بودن
-  if (!phoneValue  ) {
+  const regex = /^09\d{9}$/; 
+  console.log('1. Function started')
+
+try{ 
+     if (!phoneValue  ) {
     errorMessage.value = 'لطفاً شماره تلفن خود را وارد کنید.';
     isValid.value = false;
      status.value = 'error'; 
@@ -185,12 +186,12 @@ function resetOtpInput ( ) {
            toast.error(errorMessage.value );
     }
     return; 
-  } 
-try{
+  }
     isLoading.value = true;
     status.value = ''   
-
-    const response = await fetch("/api/auth/register" , {
+    console.log(" 2. valiedation "); 
+    console.log( ' 3. sending request....')
+    const response = await fetch("/api/auth/send-otp" , {
         method :"POST" , 
         headers: {
             "Content-Type" : 'application/json'
@@ -199,15 +200,27 @@ try{
             phone: phoneValue         
         })
     })  
-    if (!response.ok) throw new Error ('Request failed')
-    if(response.data.success) {
+    console.log(' 4. reseponse resive :', response.status)   
+    const datatext = await response.text();
+    console.log('5. server data:', datatext); 
+    let data ; 
+    try {
+        data = JSON.parse(datatext)
+    }catch(err){
+        console.error("response is not json " , dataText || data) 
+        throw new Error('پاسخ json نمی باشد ')
+    }
+  
+    if (!response.ok) throw new Error ( data.message || 'Request failed you should try again');
+    if(data.success) {
         toast.success ("کد تایید ارسال شد ")  ; 
         currentStep.value = 'otp' 
         resetOtpInput(); 
     }
   
-}catch(err){  
-    toast.error(err.response?.data?.message || ' خطا در ارسال ')
+}catch(err){   
+    console.error('OTP error :' , err)
+    toast.error(err.response?.data?.message || 'دقت کن خطا در ارسال ')
 
 }finally {
     isLoading.value = false;

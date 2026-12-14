@@ -1,6 +1,6 @@
 import pool from '../database/connection.js' 
 import jwt from 'jsonwebtoken'
-
+import {findUserByphone} from '../model/users.js'
 
 function genrateOtp() {
     return Math.floor(1000000 + Math.random() * 900000).toString();
@@ -42,16 +42,30 @@ export async function verifyOtp() {
     console.log(" this is a verifyOtp function");
     
 }  
-export async function sigh(req , res) { 
-    const {phone} = req.body ;
-    const exitInDatabase = await  
+export async function sigh(req , res) {  
+   try{
+    const {phone} = req.body ; 
+    console.log(' 1. Controller reached  ')
+    //const user = await findUserByphone(phone);   
+     //console.log(" userphone ",user); 
+     return res.status(200).json({
+        success: true , 
+        message: " Registration request received" , 
+     }) 
+    }catch(err) { 
+        console.error("signup error:" , err) ; 
+        return res.status(500).json({ 
+            success: false , 
+            message: " Internal server error"
 
+        });
 
-    
+    }
+ 
 }
-import User from '../models/User.js';
 
-const registerController = async (req, res) => {
+
+/*const registerController = async (req, res) => {
     try {
         const { phone } = req.body;
 
@@ -82,4 +96,4 @@ const registerController = async (req, res) => {
     }
 };
 
-export default registerController;
+export default registerController;*/
